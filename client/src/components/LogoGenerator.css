@@ -1,0 +1,344 @@
+/* ── Layout ───────────────────────────────────────── */
+.logo-layout {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  flex: 1;
+  height: calc(100vh - 62px);
+  overflow: hidden;
+}
+
+/* ── Form Panel ───────────────────────────────────── */
+.logo-form-panel {
+  flex: 0 0 290px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.panel-head {
+  margin-bottom: 24px;
+}
+
+.panel-head h2 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.panel-head p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Form Fields ──────────────────────────────────── */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.req { color: var(--rose); }
+
+.field input,
+.field select {
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92,107,255,0.13);
+}
+
+.field select option { background: var(--card); }
+
+/* Color picker row */
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-picker {
+  width: 48px !important;
+  height: 44px;
+  padding: 4px !important;
+  cursor: pointer;
+  border-radius: 8px !important;
+  flex-shrink: 0;
+}
+
+.color-hex {
+  font-size: 0.88rem;
+  font-family: monospace;
+  color: var(--text2);
+  letter-spacing: 0.04em;
+}
+
+/* ── Style Selector Grid ──────────────────────────── */
+.style-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.style-btn {
+  padding: 10px 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  color: var(--text2);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.style-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-h);
+}
+
+.style-btn.active {
+  background: rgba(92,107,255,0.12);
+  border-color: var(--accent);
+  color: var(--accent-h);
+}
+
+/* ── Generate Button ──────────────────────────────── */
+.btn-generate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 6px 20px rgba(92,107,255,0.28);
+}
+
+.btn-generate:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-generate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gen-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ── Output Panel ─────────────────────────────────── */
+.logo-output-panel {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.output-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  flex-shrink: 0;
+}
+
+.output-topbar h2 {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.output-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-act {
+  padding: 7px 14px;
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text2);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-act:hover {
+  border-color: var(--accent);
+  color: var(--accent-h);
+}
+
+/* ── Preview Area ─────────────────────────────────── */
+.logo-preview-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading & Empty States */
+.out-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.out-loading p    { font-size: 0.9rem; color: var(--text2); }
+.out-loading span { font-size: 0.8rem; }
+
+.out-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.empty-ico       { font-size: 3rem; opacity: 0.3; }
+.out-empty p     { font-size: 0.9rem; color: var(--text2); }
+.out-empty span  { font-size: 0.8rem; }
+
+/* ── Logo Result ──────────────────────────────────── */
+.logo-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Individual preview boxes — light and dark bg */
+.logo-preview-box {
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+}
+
+.logo-preview-box.light {
+  background: #ffffff;
+}
+
+.logo-preview-box.dark {
+  background: #0b0f1a;
+}
+
+.preview-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  align-self: flex-start;
+}
+
+.logo-preview-box.dark .preview-label {
+  color: #6b7a99;
+}
+
+/* SVG container — scales SVG to fit */
+.svg-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-container svg {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+
+/* ── Spinner ──────────────────────────────────────── */
+.spinner-sm {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .logo-layout {
+    flex-direction: column;
+    height: auto;
+    overflow: auto;
+  }
+
+  .logo-form-panel { flex: none; }
+  .logo-output-panel { min-height: 500px; }
+}

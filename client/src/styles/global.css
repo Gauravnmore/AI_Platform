@@ -1,0 +1,119 @@
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE TOKENS (default)
+═══════════════════════════════════════════ */
+:root {
+  --bg:          #080c14;
+  --surface:     #0f1522;
+  --card:        #161e2e;
+  --card2:       #1c2538;
+  --border:      #252f45;
+  --border2:     #2e3a52;
+
+  --accent:      #5c6bff;
+  --accent-h:    #7b88ff;
+  --teal:        #00d4aa;
+  --rose:        #ff4d6d;
+
+  --text:        #dde3f0;
+  --text2:       #aab4cc;
+  --muted:       #6b7a99;
+
+  --r:           12px;
+  --r-lg:        18px;
+
+  --font-head:   'Syne', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+
+  --shadow:      0 8px 32px rgba(0,0,0,0.4);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ═══════════════════════════════════════════
+   LIGHT MODE TOKENS
+═══════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:          #f0f4ff;
+  --surface:     #ffffff;
+  --card:        #ffffff;
+  --card2:       #f8f9ff;
+  --border:      #e2e8f0;
+  --border2:     #cbd5e1;
+
+  --accent:      #5c6bff;
+  --accent-h:    #4455ee;
+  --teal:        #00a87d;
+  --rose:        #ff4d6d;
+
+  --text:        #1a2035;
+  --text2:       #4a5568;
+  --muted:       #94a3b8;
+
+  --shadow:      0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.12);
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ═══════════════════════════════════════════
+   REUSABLE
+═══════════════════════════════════════════ */
+.fade-up { animation: fadeUp 0.3s ease both; }
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.spinner-sm {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
